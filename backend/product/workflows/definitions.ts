@@ -1,0 +1,260 @@
+/**
+ * Skill Intelligence Versioned Workflow Definitions.
+ * Workflows are immutable templates composed of independent Capabilities and Human gates.
+ */
+
+import { FailurePolicy, NodeType, WorkflowDefinition } from '../../core/domain/workflow.ts';
+
+export const PRODUCT_WORKFLOWS: WorkflowDefinition[] = [
+  {
+    workflowId: 'skill.research.full',
+    version: '1.0',
+    name: 'Full Skill Research Workflow',
+    description:
+      'End-to-end research pipeline: Source Inspection -> Structure Analysis -> Domain & Capability Extraction -> Human Review -> Quality Synthesis.',
+    entryModule: 'research',
+    nodes: [
+      {
+        nodeId: 'inspect_source',
+        stageTitle: 'Source & File Inventory',
+        stageDescription: 'Parse snapshot metadata, frontmatter, and classify package resources.',
+        nodeType: NodeType.FUNCTION,
+        capabilityId: 'repository.inspect',
+        dependencies: [],
+        inputMapping: {
+          subjectId: 'input.subjectId',
+          subjectVersionId: 'input.subjectVersionId',
+        },
+        outputArtifactType: 'FileInventory',
+        allowSkip: false,
+        failurePolicy: FailurePolicy.FAIL,
+      },
+      {
+        nodeId: 'analyze_structure',
+        stageTitle: 'Structure & Boundary Analysis',
+        stageDescription: 'Inspect markdown hierarchy, resource references, and untrusted input boundaries.',
+        nodeType: NodeType.FUNCTION,
+        capabilityId: 'skill.structure.analyze',
+        dependencies: ['inspect_source'],
+        inputMapping: {
+          subjectId: 'input.subjectId',
+          fileInventory: 'nodes.inspect_source',
+        },
+        outputArtifactType: 'SkillStructureReport',
+        allowSkip: false,
+        failurePolicy: FailurePolicy.RETRY,
+      },
+      {
+        nodeId: 'extract_domain',
+        stageTitle: 'Domain Model Extraction',
+        stageDescription: 'Identify entities, constraints, and rules while separating facts from inferences.',
+        nodeType: NodeType.AGENT,
+        capabilityId: 'skill.domain.extract',
+        dependencies: ['analyze_structure'],
+        inputMapping: {
+          subjectId: 'input.subjectId',
+          structureReport: 'nodes.analyze_structure',
+        },
+        outputArtifactType: 'SkillDomainModel',
+        allowSkip: true,
+        failurePolicy: FailurePolicy.RETRY,
+      },
+      {
+        nodeId: 'extract_capabilities',
+        stageTitle: 'Capability Decomposition',
+        stageDescription: 'Decompose instructions into reusable Capabilities, Tools, and Knowledge dependencies.',
+        nodeType: NodeType.AGENT,
+        capabilityId: 'skill.capability.extract',
+        dependencies: ['analyze_structure'],
+        inputMapping: {
+          subjectId: 'input.subjectId',
+          structureReport: 'nodes.analyze_structure',
+        },
+        outputArtifactType: 'SkillCapabilityModel',
+        allowSkip: true,
+        failurePolicy: FailurePolicy.RETRY,
+      },
+      {
+        nodeId: 'human_review',
+        stageTitle: 'Human Review Gate',
+        stageDescription: 'Confirm extracted Structure, Domain, and Capability models before final synthesis.',
+        nodeType: NodeType.HUMAN,
+        dependencies: ['extract_domain', 'extract_capabilities'],
+        inputMapping: {
+          structureArtifactId: 'nodes.analyze_structure._artifactId',
+          domainArtifactId: 'nodes.extract_domain._artifactId',
+          capabilityArtifactId: 'nodes.extract_capabilities._artifactId',
+        },
+        allowSkip: false,
+        failurePolicy: FailurePolicy.WAIT,
+        humanPrompt:
+          'Review the extracted Domain Model and Capability Model artifacts. Approve to synthesize the final Quality Assessment, or Reject to halt.',
+      },
+      {
+        nodeId: 'evaluate_quality',
+        stageTitle: 'Quality Assessment & Synthesis',
+        stageDescription: 'Synthesize validated research artifacts into an actionable quality assessment.',
+        nodeType: NodeType.AGENT,
+        capabilityId: 'skill.quality.evaluate',
+        dependencies: ['human_review'],
+        inputMapping: {
+          subjectId: 'input.subjectId',
+          structureReport: 'nodes.analyze_structure',
+          domainModel: 'nodes.extract_domain',
+          capabilityModel: 'nodes.extract_capabilities',
+          reviewDecision: 'nodes.human_review',
+        },
+        outputArtifactType: 'SkillQualityAssessment',
+        allowSkip: true,
+        failurePolicy: FailurePolicy.RETRY,
+      },
+    ],
+  },
+  {
+    workflowId: 'skill.structure.only',
+    version: '1.0',
+    name: 'Structure Inspection Only',
+    description:
+      'Execute only Source Inspection and Structure Analysis without full Agent decomposition.',
+    entryModule: 'research',
+    nodes: [
+      {
+        nodeId: 'inspect_source',
+        stageTitle: 'Source & File Inventory',
+        stageDescription: 'Parse snapshot metadata, frontmatter, and classify package resources.',
+        nodeType: NodeType.FUNCTION,
+        capabilityId: 'repository.inspect',
+        dependencies: [],
+        inputMapping: {
+          subjectId: 'input.subjectId',
+          subjectVersionId: 'input.subjectVersionId',
+        },
+        outputArtifactType: 'FileInventory',
+        allowSkip: false,
+        failurePolicy: FailurePolicy.FAIL,
+      },
+      {
+        nodeId: 'analyze_structure',
+        stageTitle: 'Structure & Boundary Analysis',
+        stageDescription: 'Inspect markdown hierarchy, resource references, and untrusted input boundaries.',
+        nodeType: NodeType.FUNCTION,
+        capabilityId: 'skill.structure.analyze',
+        dependencies: ['inspect_source'],
+        inputMapping: {
+          subjectId: 'input.subjectId',
+          fileInventory: 'nodes.inspect_source',
+        },
+        outputArtifactType: 'SkillStructureReport',
+        allowSkip: false,
+        failurePolicy: FailurePolicy.RETRY,
+      },
+    ],
+  },
+  {
+    workflowId: 'skill.compare.multi',
+    version: '1.0',
+    name: 'Artifact-Reuse Skill Comparison',
+    description:
+      'Compare two or more Skills across normalized architectural dimensions, reusing existing validated Artifacts.',
+    entryModule: 'compare',
+    nodes: [
+      {
+        nodeId: 'compare_subjects',
+        stageTitle: 'Cross-Subject Comparison',
+        stageDescription: 'Resolve existing research artifacts and generate a structured comparison matrix.',
+        nodeType: NodeType.AGENT,
+        capabilityId: 'skill.compare',
+        dependencies: [],
+        inputMapping: {
+          subjectIds: 'input.subjectIds',
+          inputArtifactIds: 'input.inputArtifactIds',
+          focusDimensions: 'input.focusDimensions',
+        },
+        outputArtifactType: 'SkillComparisonReport',
+        allowSkip: false,
+        failurePolicy: FailurePolicy.RETRY,
+      },
+    ],
+  },
+  {
+    workflowId: 'skill.create.from_artifacts',
+    version: '1.0',
+    name: 'Artifact-Driven Skill Reconstruction',
+    description:
+      'Create a modular SkillPackage directly from existing Capability & Domain artifacts with Human approval and static validation.',
+    entryModule: 'create',
+    nodes: [
+      {
+        nodeId: 'plan_and_generate',
+        stageTitle: 'Skill Package Synthesis',
+        stageDescription: 'Synthesize a structured SkillCreationPlan and SKILL.md draft from source artifacts.',
+        nodeType: NodeType.AGENT,
+        capabilityId: 'skill.package.create',
+        dependencies: [],
+        inputMapping: {
+          goal: 'input.goal',
+          targetName: 'input.targetName',
+          domainName: 'input.domainName',
+          domainProblems: 'input.domainProblems',
+          inputArtifactIds: 'input.inputArtifactIds',
+        },
+        outputArtifactType: 'SkillPackage',
+        allowSkip: false,
+        failurePolicy: FailurePolicy.RETRY,
+      },
+      {
+        nodeId: 'human_approve_package',
+        stageTitle: 'Package Approval Gate',
+        stageDescription: 'Review the synthesized SKILL.md package before running final static validation.',
+        nodeType: NodeType.HUMAN,
+        dependencies: ['plan_and_generate'],
+        inputMapping: {
+          packageArtifactId: 'nodes.plan_and_generate._artifactId',
+        },
+        allowSkip: false,
+        failurePolicy: FailurePolicy.WAIT,
+        humanPrompt: 'Inspect the generated SkillPackage draft. Approve to run static contract validation.',
+      },
+      {
+        nodeId: 'validate_generated_package',
+        stageTitle: 'Static Package Validation',
+        stageDescription: 'Verify YAML frontmatter, instruction boundaries, and security compliance.',
+        nodeType: NodeType.FUNCTION,
+        capabilityId: 'skill.package.validate',
+        dependencies: ['human_approve_package'],
+        inputMapping: {
+          skillMarkdown: 'nodes.plan_and_generate.skillMarkdown',
+          packageName: 'nodes.plan_and_generate.packageName',
+        },
+        outputArtifactType: 'SkillEvaluationReport',
+        allowSkip: false,
+        failurePolicy: FailurePolicy.FAIL,
+      },
+    ],
+  },
+  {
+    workflowId: 'skill.evaluate.package',
+    version: '1.0',
+    name: 'Skill Package Validation',
+    description:
+      'Run deterministic static checks, frontmatter validation, and security isolation audits on a Skill package.',
+    entryModule: 'evaluate',
+    nodes: [
+      {
+        nodeId: 'validate_package',
+        stageTitle: 'Static Contract Validation',
+        stageDescription: 'Check frontmatter schema, section completeness, and external script safety.',
+        nodeType: NodeType.FUNCTION,
+        capabilityId: 'skill.package.validate',
+        dependencies: [],
+        inputMapping: {
+          subjectId: 'input.subjectId',
+          inputArtifactIds: 'input.inputArtifactIds',
+        },
+        outputArtifactType: 'SkillEvaluationReport',
+        allowSkip: false,
+        failurePolicy: FailurePolicy.FAIL,
+      },
+    ],
+  },
+];

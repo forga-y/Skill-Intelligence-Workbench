@@ -1,0 +1,20 @@
+/* ==========================================================================
+   Skill Intelligence Design System — Style Entry Orchestrator
+   Import order: framework -> tokens -> base -> patterns
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* Design Tokens */
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/elevation.css";
+@import "./tokens/motion.css";
+
+/* Base Rules */
+@import "./base/reset.css";
+
+/* Visual Atmosphere & Reusable Surface Patterns */
+@import "./patterns/atmosphere.css";
+@import "./patterns/surfaces.css";

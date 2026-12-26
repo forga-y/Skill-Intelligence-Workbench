@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Spacing, Radius & Layout Tokens
+   Consistent rhythm across floating navigation, gallery plates, and controls.
+   ========================================================================== */
+
+:root {
+  /* Layout Geometry */
+  --container-max: 80rem;        /* 1280px (max-w-7xl) */
+  --topbar-height: 3.25rem;      /* 52px */
+  --grid-gap-gallery: 1.25rem;   /* 20px */
+
+  /* Radii Scale */
+  --radius-control: 0.625rem;    /* 10px — inputs, buttons */
+  --radius-nav: 0.875rem;        /* 14px — floating bar */
+  --radius-media: 0.75rem;       /* 12px — inset artwork inside gallery plate */
+  --radius-card: 1.125rem;       /* 18px — gallery plate outer frame */
+  --radius-sheet: 1.5rem;        /* 24px — hero sheets, modals */
+
+  /* Z-Index Scale */
+  --z-base: 0;
+  --z-grain: 1;
+  --z-content: 10;
+  --z-topbar: 30;
+  --z-popover: 40;
+  --z-overlay: 50;
+}

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none" preserveAspectRatio="xMidYMid slice">
+  <!-- Editorial architectural drafting & subtle skill-topology line-art.
+       Calibrated contrast for 1x and Retina displays on warm limestone (#F6F5F2).
+       Solid neutral fills and monochrome hairline ink only — zero gradients. -->
+
+  <!-- Soft archival paper geometric planes (anchoring corners quietly) -->
+  <g fill="#EBE8E1">
+    <path d="M1260 0 H1600 V360 C1450 340, 1310 190, 1260 0 Z" opacity="0.6" />
+    <path d="M0 700 C165 695, 315 805, 430 1000 H0 Z" opacity="0.55" />
+    <rect x="1318" y="756" width="214" height="148" rx="6" opacity="0.5" />
+  </g>
+
+  <!-- Top-right sweeping concentric drafting arcs & subtle graph topology -->
+  <g stroke="#2C3038" stroke-linecap="round">
+    <circle cx="1455" cy="115" r="155" stroke-width="1.15" opacity="0.18" />
+    <circle cx="1455" cy="115" r="245" stroke-width="1.05" opacity="0.15" />
+    <circle cx="1455" cy="115" r="350" stroke-width="1" stroke-dasharray="5 8" opacity="0.14" />
+    <circle cx="1455" cy="115" r="475" stroke-width="0.95" opacity="0.11" />
+    <circle cx="1455" cy="115" r="620" stroke-width="0.9" opacity="0.08" />
+
+    <!-- Fine orbital construction axes -->
+    <line x1="900" y1="115" x2="1600" y2="115" stroke-width="0.9" opacity="0.12" />
+    <line x1="1455" y1="0" x2="1455" y2="620" stroke-width="0.9" opacity="0.12" />
+    <line x1="1060" y1="510" x2="1600" y2="-30" stroke-width="0.9" stroke-dasharray="3 8" opacity="0.12" />
+
+    <!-- Connected constellation / skill-graph nodes -->
+    <path d="M1210 115 Q1225 225 1295 312 T1455 360" stroke-width="1.15" opacity="0.18" />
+    <path d="M1295 312 Q1370 250 1455 270" stroke-width="0.95" stroke-dasharray="3 6" opacity="0.15" />
+    <circle cx="1210" cy="115" r="4.5" fill="#F6F5F2" stroke-width="1.2" opacity="0.26" />
+    <circle cx="1295" cy="312" r="4" fill="#F6F5F2" stroke-width="1.2" opacity="0.24" />
+    <circle cx="1455" cy="270" r="3.2" fill="#2C3038" opacity="0.18" />
+    <circle cx="1455" cy="360" r="4.5" fill="#F6F5F2" stroke-width="1.2" opacity="0.24" />
+    <circle cx="1165" cy="222" r="3" fill="#2C3038" opacity="0.15" />
+  </g>
+
+  <!-- Left-upper architectural compass sweep framing the page edge -->
+  <g stroke="#2C3038" stroke-linecap="round">
+    <path d="M-30 290 C115 245, 225 130, 275 -20" stroke-width="1.1" opacity="0.16" />
+    <path d="M-30 355 C145 305, 275 165, 340 -20" stroke-width="0.95" stroke-dasharray="4 8" opacity="0.13" />
+    <path d="M-30 210 C80 180, 165 95, 200 -20" stroke-width="0.9" opacity="0.11" />
+    <circle cx="150" cy="166" r="4" fill="#F6F5F2" stroke-width="1.2" opacity="0.24" />
+    <circle cx="72" cy="252" r="2.6" fill="#2C3038" opacity="0.16" />
+  </g>
+
+  <!-- Bottom-left organic topographic contour ribbons -->
+  <g stroke="#2C3038" stroke-linecap="round">
+    <path d="M-40 595 C140 555, 290 665, 455 745 C585 808, 705 840, 845 1030" stroke-width="1.05" stroke-dasharray="4 9" opacity="0.12" />
+    <path d="M-40 665 C120 625, 260 720, 415 795 C535 852, 645 885, 765 1030" stroke-width="1.2" opacity="0.17" />
+    <path d="M-40 732 C108 698, 232 770, 375 840 C490 895, 585 935, 675 1030" stroke-width="1.1" opacity="0.15" />
+    <path d="M-40 802 C95 772, 205 820, 335 885 C438 938, 515 975, 585 1030" stroke-width="1" opacity="0.13" />
+    <path d="M-40 872 C82 848, 178 878, 290 932 C370 972, 430 1002, 485 1030" stroke-width="0.95" opacity="0.11" />
+
+    <!-- Subtle anchored drafting nodes along contours -->
+    <circle cx="240" cy="712" r="4" fill="#F6F5F2" stroke-width="1.2" opacity="0.24" />
+    <circle cx="415" cy="795" r="3.2" fill="#2C3038" opacity="0.18" />
+    <circle cx="145" cy="795" r="3.5" fill="#F6F5F2" stroke-width="1.15" opacity="0.22" />
+    <circle cx="335" cy="885" r="2.8" fill="#2C3038" opacity="0.16" />
+  </g>
+
+  <!-- Quiet bottom-right isometric architectural blueprint elevation -->
+  <g stroke="#2C3038" stroke-linecap="round">
+    <rect x="1318" y="756" width="214" height="148" rx="6" stroke-width="1.1" opacity="0.16" />
+    <rect x="1348" y="786" width="154" height="88" rx="3" stroke-width="0.95" stroke-dasharray="4 6" opacity="0.14" />
+    <line x1="1318" y1="830" x2="1532" y2="830" stroke-width="0.85" opacity="0.12" />
+    <line x1="1425" y1="756" x2="1425" y2="904" stroke-width="0.85" opacity="0.12" />
+    <line x1="1250" y1="904" x2="1560" y2="904" stroke-width="0.9" opacity="0.11" />
+    <!-- Fine diagonal drafting ticks -->
+    <circle cx="1425" cy="830" r="3.5" fill="#F6F5F2" stroke-width="1.15" opacity="0.22" />
+    <circle cx="1318" cy="756" r="2.4" fill="#2C3038" opacity="0.18" />
+    <circle cx="1532" cy="904" r="2.4" fill="#2C3038" opacity="0.18" />
+  </g>
+
+  <!-- Delicate Swiss editorial margin registration marks -->
+  <g stroke="#2C3038" stroke-width="1.05" opacity="0.24">
+    <!-- Top-left -->
+    <line x1="42" y1="34" x2="42" y2="50" />
+    <line x1="34" y1="42" x2="50" y2="42" />
+    <!-- Top-right -->
+    <line x1="1558" y1="34" x2="1558" y2="50" />
+    <line x1="1550" y1="42" x2="1566" y2="42" />
+    <!-- Bottom-left -->
+    <line x1="42" y1="950" x2="42" y2="966" />
+    <line x1="34" y1="958" x2="50" y2="958" />
+    <!-- Bottom-right -->
+    <line x1="1558" y1="950" x2="1558" y2="966" />
+    <line x1="1550" y1="958" x2="1566" y2="958" />
+    <!-- Subtle outer rule lines -->
+    <line x1="68" y1="42" x2="176" y2="42" opacity="0.55" />
+    <line x1="1424" y1="958" x2="1532" y2="958" opacity="0.55" />
+  </g>
+</svg>

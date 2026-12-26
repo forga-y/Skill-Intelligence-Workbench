@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Color Tokens — Primitives & Semantic Palette
+   Warm archival limestone paper paired with crisp slate ink & restrained cobalt.
+   Zero muddy colored gradient blobs.
+   ========================================================================== */
+
+:root {
+  /* Neutrals — Surface & Canvas */
+  --palette-mineral-50: #FAFAF8;
+  --palette-mineral-100: #F4F3EF;
+  --palette-mineral-200: #EAE8E2;
+  --palette-mineral-300: #D1D0CA;
+  --palette-mineral-400: #9A9B9F;
+  --palette-mineral-500: #666A73;
+  --palette-mineral-600: #4A4E58;
+  --palette-mineral-700: #333741;
+  --palette-mineral-800: #1D212A;
+  --palette-mineral-900: #12151C;
+  --palette-mineral-950: #0B0E14;
+
+  /* Brand & Domain Accents */
+  --palette-cobalt-500: #3B82F6;
+  --palette-cobalt-600: #2563EB;
+  --palette-cobalt-700: #1D4ED8;
+  --palette-indigo-600: #4F46E5;
+  --palette-teal-600: #0D9488;
+  --palette-teal-700: #0F766E;
+  --palette-amber-600: #D97706;
+  --palette-red-700: #B91C1C;
+
+  /* Semantic Surfaces — Warm Limestone Paper + Pure White Print Plates */
+  --canvas: #F6F5F2;
+  --surface: #FFFFFF;
+  --surface-porcelain: #FFFFFF;
+  --surface-frosted: rgba(252, 251, 248, 0.86);
+  --surface-muted: #EFECE6;
+  --surface-hover: rgba(18, 21, 28, 0.045);
+
+  /* Semantic Borders */
+  --line-subtle: rgba(18, 21, 28, 0.065);
+  --line: rgba(18, 21, 28, 0.095);
+  --line-strong: rgba(18, 21, 28, 0.16);
+  --line-inset-media: rgba(18, 21, 28, 0.07);
+
+  /* Semantic Ink */
+  --ink: var(--palette-mineral-950);
+  --ink-secondary: var(--palette-mineral-600);
+  --ink-muted: #5C606B;
+  --ink-faint: #7B7F89;
+  --ink-inverse: #FFFFFF;
+
+  /* Semantic Interactive */
+  --accent: var(--palette-cobalt-600);
+  --accent-hover: var(--palette-cobalt-700);
+  --accent-soft: rgba(37, 99, 235, 0.08);
+  --accent-selection: rgba(37, 99, 235, 0.14);
+
+  /* Solid Neutral Fallback Surfaces (Zero Pastel Gradients) */
+  --domain-fallback-frontend: #E9ECEF;
+  --domain-fallback-llm: #EAECEF;
+  --domain-fallback-cloud: #E6ECEA;
+}

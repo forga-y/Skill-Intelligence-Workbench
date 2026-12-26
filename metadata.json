@@ -1,0 +1,6 @@
+{
+  "name": "Skill Intelligence Workbench",
+  "description": "Composable Skill research, comparison, creation, and evaluation workbench built on the Business Agent Application architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Surfaces & Interactive Card Patterns
+   Solid porcelain print plates, clean frosted navigation, crisp hairline controls.
+   ========================================================================== */
+
+.floating-nav {
+  background: var(--surface-frosted);
+  backdrop-filter: blur(var(--blur-nav)) saturate(var(--saturate-nav));
+  -webkit-backdrop-filter: blur(var(--blur-nav)) saturate(var(--saturate-nav));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-nav);
+}
+
+.surface-frosted {
+  background-color: var(--surface-frosted);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-card-interactive {
+  position: relative;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--duration-base) var(--ease-out-expo),
+    box-shadow var(--duration-base) var(--ease-out-expo),
+    border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.surface-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.surface-card-interactive:active {
+  transform: translateY(-0.5px) scale(0.997);
+}
+
+/* Architectural hairline search/input control */
+.control-input {
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  box-shadow: var(--shadow-control);
+  transition:
+    border-color var(--duration-fast) var(--ease-out-expo),
+    box-shadow var(--duration-fast) var(--ease-out-expo);
+}
+
+.control-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.control-input:hover {
+  border-color: rgba(18, 21, 28, 0.25);
+}
+
+.control-input:focus {
+  outline: none;
+  border-color: var(--palette-mineral-900);
+  box-shadow: 0 0 0 3px rgba(18, 21, 28, 0.06);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
